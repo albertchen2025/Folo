@@ -33,6 +33,8 @@ export interface GeneralSettings {
   // Pro feature
   enhancedSettings: boolean
 
+  autoRefetch: boolean
+
   // @mobile
   openLinksInExternalApp: boolean
 }

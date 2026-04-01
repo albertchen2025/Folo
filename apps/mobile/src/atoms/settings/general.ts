@@ -63,11 +63,13 @@ export function useFetchEntriesSettings(): FetchEntriesPropsSettings {
     "hidePrivateSubscriptionsInTimeline",
   )
   const unreadOnly = useGeneralSettingKey("unreadOnly")
+  const autoRefetch = useGeneralSettingKey("autoRefetch")
   return useMemo(
     () => ({
       hidePrivateSubscriptionsInTimeline,
       unreadOnly,
+      refetchInterval: autoRefetch ? 30000 : false,
     }),
-    [hidePrivateSubscriptionsInTimeline, unreadOnly],
+    [hidePrivateSubscriptionsInTimeline, unreadOnly, autoRefetch],
   )
 }

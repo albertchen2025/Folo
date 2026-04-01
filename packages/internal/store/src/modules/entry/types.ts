@@ -19,6 +19,7 @@ export type FetchEntriesProps = {
 export type FetchEntriesPropsSettings = {
   hidePrivateSubscriptionsInTimeline?: boolean
   unreadOnly?: boolean
+  refetchInterval?: number | false
 }
 
 export type UseEntriesProps = {

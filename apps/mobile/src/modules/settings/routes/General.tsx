@@ -125,6 +125,7 @@ export const GeneralScreen: NavigationControllerView = () => {
   const showUnreadOnLaunch = useGeneralSettingKey("unreadOnly")
   // const groupByDate = useGeneralSettingKey("groupByDate")
   const expandLongSocialMedia = useGeneralSettingKey("autoExpandLongSocialMedia")
+  const autoRefetch = useGeneralSettingKey("autoRefetch")
   const markAsReadWhenScrolling = useGeneralSettingKey("scrollMarkUnread")
   const markAsReadWhenInView = useGeneralSettingKey("renderMarkUnread")
   const openLinksInExternalApp = useGeneralSettingKey("openLinksInExternalApp")
@@ -253,6 +254,19 @@ export const GeneralScreen: NavigationControllerView = () => {
             value={expandLongSocialMedia}
             onValueChange={(value) => {
               setGeneralSetting("autoExpandLongSocialMedia", value)
+            }}
+          />
+        </GroupedInsetListCell>
+
+        <GroupedInsetListCell
+          label={t("general.auto_refetch.label")}
+          description={t("general.auto_refetch.description")}
+        >
+          <Switch
+            size="sm"
+            value={autoRefetch}
+            onValueChange={(value) => {
+              setGeneralSetting("autoRefetch", value)
             }}
           />
         </GroupedInsetListCell>

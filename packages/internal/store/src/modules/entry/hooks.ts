@@ -96,27 +96,29 @@ export const useEntriesQuery = (
       unreadOnly,
       hidePrivateSubscriptionsInTimeline,
       aiSort,
-    ],
-  )
+      refetchInterval,
+      } = props || {}
 
-  const query = useInfiniteQuery({
-    queryKey,
-    queryFn: ({ pageParam }) =>
-      entrySyncServices.fetchEntries({
-        ...props,
-        limit: aiSort ? 100 : limit,
-        pageParam,
-        read: unreadOnly ? false : undefined,
-        excludePrivate: hidePrivateSubscriptionsInTimeline,
-      }),
+      const fetchUnread = unreadOnly
+      ...
+      const query = useInfiniteQuery({
+      queryKey,
+      queryFn: ({ pageParam }) =>
+        entrySyncServices.fetchEntries({
+          ...props,
+          limit: aiSort ? 100 : limit,
+          pageParam,
+          read: unreadOnly ? false : undefined,
+          excludePrivate: hidePrivateSubscriptionsInTimeline,
+        }),
 
-    getNextPageParam: (lastPage) => (aiSort ? null : lastPage.data?.at(-1)?.entries.publishedAt),
-    initialPageParam: undefined as undefined | string,
-    refetchOnWindowFocus: false,
-    refetchOnReconnect: false,
-    // DON'T refetch when the router is pop to previous page
-    refetchOnMount: fetchUnread && feedUnreadDirty && !isPop ? "always" : false,
-
+      getNextPageParam: (lastPage) => (aiSort ? null : lastPage.data?.at(-1)?.entries.publishedAt),
+      initialPageParam: undefined as undefined | string,
+      refetchOnWindowFocus: false,
+      refetchOnReconnect: false,
+      refetchInterval,
+      // DON'T refetch when the router is pop to previous page
+      refetchOnMount: fetchUnread && feedUnreadDirty && !isPop ? "always" : false,
     staleTime:
       // Force refetch unread entries when feed is dirty
       // HACK: disable refetch when the router is pop to previous page

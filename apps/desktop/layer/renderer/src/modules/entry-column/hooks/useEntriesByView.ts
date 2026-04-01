@@ -34,6 +34,7 @@ const useRemoteEntries = (): UseEntriesReturn => {
   const isPreview = useIsPreviewFeed()
 
   const unreadOnly = useGeneralSettingKey("unreadOnly")
+  const autoRefetch = useGeneralSettingKey("autoRefetch")
   const hidePrivateSubscriptionsInTimeline = useGeneralSettingKey(
     "hidePrivateSubscriptionsInTimeline",
   )
@@ -57,6 +58,7 @@ const useRemoteEntries = (): UseEntriesReturn => {
       }),
       ...(view === FeedViewType.All && { limit: 40 }),
       ...(aiTimelineEnabled && aiEnabled && { aiSort: true }),
+      refetchInterval: autoRefetch ? 30000 : false,
     }
 
     if (feedId && listId && isBizId(feedId)) {

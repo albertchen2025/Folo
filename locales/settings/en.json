@@ -286,6 +286,8 @@
   "general.app": "App",
   "general.auto_expand_long_social_media.description": "Automatically expand social media entries containing long text.",
   "general.auto_expand_long_social_media.label": "Expand long social media",
+  "general.auto_refetch.description": "Automatically refresh the timeline every 30 seconds to get the latest content.",
+  "general.auto_refetch.label": "Auto Refresh",
   "general.auto_group.description": "Group feeds from the same website domain together.",
   "general.auto_group.label": "Auto Group feeds by site",
   "general.cache": "Cache",

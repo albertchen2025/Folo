@@ -39,6 +39,8 @@ export const defaultGeneralSettings: GeneralSettings = {
   // Pro feature
   enhancedSettings: false,
 
+  autoRefetch: false,
+
   // @mobile
   openLinksInExternalApp: false,
 }

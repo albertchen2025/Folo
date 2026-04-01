@@ -139,6 +139,10 @@ export const SettingGeneral = () => {
             label: t("general.auto_expand_long_social_media.label"),
             description: t("general.auto_expand_long_social_media.description"),
           }),
+          defineSettingItem("autoRefetch", {
+            label: t("general.auto_refetch.label"),
+            description: t("general.auto_refetch.description"),
+          }),
           defineSettingItem("dimRead", {
             label: t("general.dim_read.label"),
             description: t("general.dim_read.description"),

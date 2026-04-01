@@ -89,6 +89,7 @@ export const generalServerSyncWhiteListKeys: (keyof GeneralSettings)[] = [
 export const enhancedGeneralSettingKeys = new Set<keyof GeneralSettings>([
   "groupByDate",
   "autoExpandLongSocialMedia",
+  "autoRefetch",
 ])
 
 const [

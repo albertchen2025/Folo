@@ -286,6 +286,8 @@
   "general.app": "App",
   "general.auto_expand_long_social_media.description": "自動擴展包含長文字的社群媒體條目。",
   "general.auto_expand_long_social_media.label": "拓展長社群媒體",
+  "general.auto_refetch.description": "每隔 30 秒自動重新整理時間軸以獲取最新內容。",
+  "general.auto_refetch.label": "自動重新整理",
   "general.auto_group.description": "自動依照網址域名分類 RSS 摘要。",
   "general.auto_group.label": "自動分類",
   "general.cache": "快取",
