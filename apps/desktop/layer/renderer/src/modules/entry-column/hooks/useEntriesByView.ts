@@ -58,7 +58,7 @@ const useRemoteEntries = (): UseEntriesReturn => {
       }),
       ...(view === FeedViewType.All && { limit: 40 }),
       ...(aiTimelineEnabled && aiEnabled && { aiSort: true }),
-      refetchInterval: autoRefetch ? 30000 : false,
+      refetchInterval: (autoRefetch ? 30000 : false) as number | false,
     }
 
     if (feedId && listId && isBizId(feedId)) {

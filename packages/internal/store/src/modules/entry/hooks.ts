@@ -64,6 +64,7 @@ export const useEntriesQuery = (
     unreadOnly,
     hidePrivateSubscriptionsInTimeline,
     aiSort,
+    refetchInterval,
   } = props || {}
 
   const fetchUnread = unreadOnly
@@ -96,12 +97,10 @@ export const useEntriesQuery = (
       unreadOnly,
       hidePrivateSubscriptionsInTimeline,
       aiSort,
-      refetchInterval,
-      } = props || {}
+    ],
+  )
 
-      const fetchUnread = unreadOnly
-      ...
-      const query = useInfiniteQuery({
+  const query = useInfiniteQuery({
       queryKey,
       queryFn: ({ pageParam }) =>
         entrySyncServices.fetchEntries({
